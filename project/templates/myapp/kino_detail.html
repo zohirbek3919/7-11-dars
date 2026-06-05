@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ kino.nomi }} — CinemaUz{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'kino_list' %}">← Kinolar ro'yxatiga qaytish</a>
+
+<h1>{{ kino.nomi }}</h1>
+
+{% if kino.poster %}
+    <img src="{{ kino.poster.url }}" alt="{{ kino.nomi }}" width="250">
+{% else %}
+    <p>[Poster yo'q]</p>
+{% endif %}
+
+<ul>
+    <li><strong>Reyting:</strong> {{ kino.reyting }}</li>
+    <li><strong>Chiqarilgan yil:</strong> {{ kino.chiqarilgan_yil|default:"—" }}</li>
+    <li><strong>Davlat:</strong> {{ kino.davlat|default:"—" }}</li>
+    <li><strong>Rejissor:</strong> {{ kino.rejissor|default:"—" }}</li>
+    <li>
+        <strong>Janrlar:</strong>
+        {% for j in kino.janr.all %}
+            {{ j.nomi }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            —
+        {% endfor %}
+    </li>
+    <li>
+        <strong>Kino turi:</strong>
+        {% for t in kino.kino_turi.all %}
+            {{ t }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            —
+        {% endfor %}
+    </li>
+</ul>
+
+{% if kino.tavsif %}
+    <h3>Tavsif</h3>
+    <p>{{ kino.tavsif }}</p>
+{% endif %}
+
+{% if kino.video %}
+    <h3>Video</h3>
+    <video width="640" controls>
+        <source src="{{ kino.video.url }}" type="video/mp4">
+        Brauzeringiz video formatini qo'llab-quvvatlamaydi.
+    </video>
+{% endif %}
+
+{% if oxshash_kinolar %}
+    <h3>O'xshash kinolar</h3>
+    <ul>
+        {% for o in oxshash_kinolar %}
+            <li>
+                <a href="{% url 'kino_detail' o.pk %}">{{ o.nomi }}</a>
+                ({{ o.chiqarilgan_yil|default:"—" }})
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% endblock %}

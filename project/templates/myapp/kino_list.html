@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Barcha Kinolar — CinemaUz{% endblock %}
+
+{% block content %}
+<h1>Barcha Kinolar</h1>
+
+<form method="GET" action="{% url 'kino_list' %}">
+    <label>Janr:
+        <select name="janr">
+            <option value="">— Barchasi —</option>
+            {% for j in janrlar %}
+                <option value="{{ j.id }}" {% if selected_janr == j.id|stringformat:"s" %}selected{% endif %}>
+                    {{ j.nomi }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Kino turi:
+        <select name="tur">
+            <option value="">— Barchasi —</option>
+            {% for t in turlar %}
+                <option value="{{ t.nomi }}" {% if selected_tur == t.nomi %}selected{% endif %}>
+                    {{ t }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Davlat:
+        <select name="davlat">
+            <option value="">— Barchasi —</option>
+            {% for d in davlatlar %}
+                <option value="{{ d.id }}" {% if selected_davlat == d.id|stringformat:"s" %}selected{% endif %}>
+                    {{ d.nomi }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Yil:
+        <input type="number" name="yil" placeholder="masalan: 2023" value="{{ selected_yil|default:'' }}">
+    </label>
+
+    <button type="submit">Filter</button>
+    <a href="{% url 'kino_list' %}">Tozalash</a>
+</form>
+
+<hr>
+<p>Topildi: <strong>{{ kinolar|length }}</strong> ta kino</p>
+
+{% if kinolar %}
+    <ul>
+        {% for kino in kinolar %}
+            <li>
+                <a href="{% url 'kino_detail' kino.pk %}">
+                    <strong>{{ kino.nomi }}</strong>
+                </a>
+                — {{ kino.chiqarilgan_yil|default:"Yil noma'lum" }}
+                | Reyting: {{ kino.reyting }}
+                {% if kino.davlat %}| {{ kino.davlat.nomi }}{% endif %}
+                {% if kino.rejissor %}| Rejissor: {{ kino.rejissor.ism_familiya }}{% endif %}
+                <br>
+                Janrlar:
+                {% for j in kino.janr.all %}
+                    [{{ j.nomi }}]
+                {% empty %}
+                    —
+                {% endfor %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Hech qanday kino topilmadi.</p>
+{% endif %}
+
+{% endblock %}

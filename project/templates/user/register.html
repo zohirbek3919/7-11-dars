@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Ro'yxatdan o'tish — CinemaUz{% endblock %}
+
+{% block content %}
+<div style="max-width:400px; margin:40px auto;">
+    <h2>Ro'yxatdan o'tish</h2>
+
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div style="margin-bottom:12px;">
+                <label for="{{ field.id_for_label }}"><strong>{{ field.label }}:</strong></label><br>
+                {{ field }}
+                {% if field.errors %}
+                    <ul style="color:red; margin:4px 0 0 0; padding-left:16px;">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" style="padding:8px 20px;">Ro'yxatdan o'tish</button>
+    </form>
+
+    <p style="margin-top:16px;">
+        Hisobingiz bormi? <a href="{% url 'login' %}">Kirish</a>
+    </p>
+</div>
+{% endblock %}
